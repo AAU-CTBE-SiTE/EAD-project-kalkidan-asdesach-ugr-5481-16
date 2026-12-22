@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+target/
+*.class
+node_modules/
+dist/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
