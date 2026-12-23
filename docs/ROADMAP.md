@@ -3,7 +3,7 @@
 | Day | Work | Status |
 |---|---|---|
 | 1 | Design, repositories, project scaffold | DONE |
-| 2 | Config Server, Eureka, Gateway, hotel-service, basic CI | NOT STARTED |
+| 2 | Config Server, Eureka, Gateway, hotel-service, basic CI | DONE |
 | 3 | auth-service, JWT, roles, CORS, security tests | NOT STARTED |
 | 4 | booking-service, lifecycle, Feign fallback, tests | NOT STARTED |
 | 5 | ai-service with tool calling | NOT STARTED |

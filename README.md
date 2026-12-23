@@ -7,7 +7,12 @@ A microservices system for booking hotel rooms, managing stays, and asking an AI
 assistant about rooms and your own bookings.
 
 ## Status
-Project scaffold only. No service is implemented yet.
+Config Server, Eureka, Gateway and hotel-service work locally. Authentication is not yet added.
+
+Run locally (Docker Desktop and a filled .env required):
+
+    .\mvnw.cmd clean verify
+    powershell -ExecutionPolicy Bypass -File .\run-dev.ps1
 
 ## Planned stack
 Java 21, Spring Boot 4.1, Spring Cloud 2025.1, Spring AI 2.0, PostgreSQL, Ollama,
