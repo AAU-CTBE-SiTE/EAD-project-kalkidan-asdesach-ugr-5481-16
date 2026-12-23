@@ -1,0 +1,32 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    default: dev
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: room-types
+              uri: lb://hotel-service
+              predicates:
+                - Path=/api/room-types/**
+              filters:
+                - StripPrefix=1
+            - id: rooms
+              uri: lb://hotel-service
+              predicates:
+                - Path=/api/rooms/**
+              filters:
+                - StripPrefix=1
+            - id: amenities
+              uri: lb://hotel-service
+              predicates:
+                - Path=/api/amenities/**
+              filters:
+                - StripPrefix=1
