@@ -17,7 +17,7 @@
     <packaging>pom</packaging>
     <name>Hotel Room Booking Management System</name>
 
-    <!-- Each service is added here as a <module> on the day it is built. -->
+    <modules><module>config-server</module><module>discovery-server</module><module>api-gateway</module><module>hotel-service</module></modules>
 
     <properties>
         <java.version>21</java.version>
