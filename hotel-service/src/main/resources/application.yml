@@ -17,3 +17,6 @@ spring:
     web:
       pageable:
         max-page-size: 100
+app:
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY}
