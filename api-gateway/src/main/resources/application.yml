@@ -12,6 +12,12 @@ spring:
       server:
         webmvc:
           routes:
+            - id: auth
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - StripPrefix=1
             - id: room-types
               uri: lb://hotel-service
               predicates:

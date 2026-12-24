@@ -1,0 +1,24 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: auth-service
+  profiles:
+    default: dev
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+app:
+  jwt:
+    private-key: ${JWT_PRIVATE_KEY}
+    public-key: ${JWT_PUBLIC_KEY}
+    minutes: 60
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  receptionist:
+    email: ${RECEPTIONIST_EMAIL:}
+    password: ${RECEPTIONIST_PASSWORD:}
