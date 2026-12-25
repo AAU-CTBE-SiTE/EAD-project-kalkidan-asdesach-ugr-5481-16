@@ -18,6 +18,18 @@ spring:
                 - Path=/api/auth/**
               filters:
                 - StripPrefix=1
+            - id: availability
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/availability/**
+              filters:
+                - StripPrefix=1
+            - id: bookings
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/bookings/**
+              filters:
+                - StripPrefix=1
             - id: room-types
               uri: lb://hotel-service
               predicates:

@@ -1,0 +1,34 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: booking-service
+  profiles:
+    default: dev
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 3000
+    circuitbreaker:
+      resilience4j:
+        disable-time-limiter: true
+app:
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY}
+booking:
+  max-nights: 14

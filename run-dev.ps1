@@ -11,7 +11,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Database did not start' }
     & .\stop-dev.ps1
     New-Item -ItemType Directory -Force logs | Out-Null
-    $services = [ordered]@{ 'config-server' = 8888; 'discovery-server' = 8761; 'auth-service' = 8081; 'hotel-service' = 8082; 'api-gateway' = 8080 }
+    $services = [ordered]@{ 'config-server' = 8888; 'discovery-server' = 8761; 'auth-service' = 8081; 'hotel-service' = 8082; 'booking-service' = 8083; 'api-gateway' = 8080 }
     foreach ($name in $services.Keys) {
         Write-Host "Starting $name ..."
         $jar = (Get-ChildItem "$name\target\*.jar" | Select-Object -First 1).FullName
