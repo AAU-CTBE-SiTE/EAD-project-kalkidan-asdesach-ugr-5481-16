@@ -1,0 +1,34 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: ai-service
+  profiles:
+    default: dev
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  ai:
+    retry:
+      max-attempts: 1
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      chat:
+        model: llama3.2:1b
+        temperature: 0.2
+        num-ctx: 4096
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 240s
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 5000
+app:
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY}
+ai:
+  timeout-seconds: 240
