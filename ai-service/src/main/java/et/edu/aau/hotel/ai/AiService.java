@@ -29,7 +29,7 @@ public class AiService {
     public Reply ask(String message, String authorization, Long userId) {
         HotelTools tools = new HotelTools(hotel, bookings, authorization, userId);
         String rules = "You are a hotel assistant. Today is " + LocalDate.now(ZoneId.of("Africa/Addis_Ababa"))
-                + ". Prices are in ETB. Always use the tools for rooms, prices, availability and bookings. "
+                + ". All prices are in Ethiopian Birr. Write them like 1500 ETB and never use a dollar sign. Always use the tools for rooms, prices, availability and bookings. "
                 + "Never invent data. You can only read: you cannot book, change or cancel. Answer briefly.";
         Future<String> task = executor.submit(
                 () -> chat.prompt().system(rules).user(message).tools(tools).call().content());
