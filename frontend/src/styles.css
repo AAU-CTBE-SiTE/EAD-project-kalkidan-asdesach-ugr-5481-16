@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color: #1d2430; }
+nav { display: flex; gap: 16px; align-items: center; padding: 12px 24px; background: #17324d; color: white; flex-wrap: wrap; }
+nav a { color: white; }
+.spacer { flex: 1; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px #0002; }
+.narrow { max-width: 420px; margin: 0 auto; }
+.row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin: 12px 0; }
+label { display: block; margin: 8px 0; }
+input, select { display: block; padding: 8px; border: 1px solid #bbc; border-radius: 6px; }
+.narrow input { width: 100%; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #1f6feb; color: white; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+table { width: 100%; border-collapse: collapse; background: white; margin: 16px 0; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde; }
+.error { color: #b42318; }
+.muted { color: #667; }
