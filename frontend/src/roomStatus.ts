@@ -1,0 +1,1 @@
+export const ROOM_STATUSES = ['ACTIVE', 'MAINTENANCE', 'RETIRED']
