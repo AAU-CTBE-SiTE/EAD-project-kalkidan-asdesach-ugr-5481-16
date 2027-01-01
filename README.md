@@ -1,23 +1,40 @@
 # Hotel Room Booking Management System
 
-Enterprise Application Development capstone, Addis Ababa University (CTBE, SiTE).
-Author: Kalkidan Asdesach (UGR/5481/16)
+[![CI](https://github.com/AAU-CTBE-SiTE/EAD-project-kalkidan-asdesach-ugr-5481-16/actions/workflows/ci.yml/badge.svg)](https://github.com/AAU-CTBE-SiTE/EAD-project-kalkidan-asdesach-ugr-5481-16/actions/workflows/ci.yml)
 
-A microservices system for booking hotel rooms, managing stays, and asking an AI
-assistant about rooms and your own bookings.
+Enterprise Application Development capstone. Kalkidan Asdesach, UGR/5481/16.
 
-## Status
-Config Server, Eureka, Gateway and hotel-service work locally. Authentication is not yet added.
+## Architecture
 
-Run locally (Docker Desktop and a filled .env required):
+```mermaid
+flowchart LR
+  B[Browser] --> F[React frontend :3000]
+  B --> G[API Gateway :8080]
+  G --> A[auth-service] --> ADB[(auth_db)]
+  G --> H[hotel-service] --> HDB[(hotel_db)]
+  G --> K[booking-service] --> BDB[(booking_db)]
+  G --> I[ai-service] --> O[Ollama]
+  K -- OpenFeign --> H
+  I -- OpenFeign --> H
+  I -- OpenFeign --> K
+  C[Config Server] --> R[(Config Git repo)]
+  E[Eureka] 
+  J[Jaeger]
+```
 
-    .\mvnw.cmd clean verify
-    powershell -ExecutionPolicy Bypass -File .\run-dev.ps1
+All services get settings from the Config Server, register in Eureka and send traces to Jaeger.
 
-## Planned stack
-Java 21, Spring Boot 4.1, Spring Cloud 2025.1, Spring AI 2.0, PostgreSQL, Ollama,
-React with Vite and TypeScript, Docker Compose, GitHub Actions.
+## Run
+See [DEPLOYMENT.md](DEPLOYMENT.md). Website: http://localhost:3000. API docs: http://localhost:8080/swagger-ui.html
 
-## Documents
-- [Architecture](docs/ARCHITECTURE.md)
-- [Roadmap and compliance tracker](docs/ROADMAP.md)
+## Test users
+| Role | Email | Password |
+|---|---|---|
+| ADMIN | admin@hotel.local | ADMIN_PASSWORD in your .env |
+| RECEPTIONIST | desk@hotel.local | RECEPTIONIST_PASSWORD in your .env |
+| GUEST | register on the website | your choice |
+
+## Tracing
+![Jaeger trace](docs/screenshots/jaeger.png)
+
+AI tools were used in development, as the course allows.

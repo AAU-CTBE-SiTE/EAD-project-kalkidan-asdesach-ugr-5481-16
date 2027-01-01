@@ -33,6 +33,7 @@ services:
 
   jaeger:
     image: jaegertracing/jaeger:latest
+    environment: { JAEGER_LISTEN_HOST: 0.0.0.0 }
 
   config-server:
     build: { context: ., args: { SERVICE: config-server } }

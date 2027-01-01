@@ -36,6 +36,30 @@ spring:
                 - Path=/api/ai/**
               filters:
                 - StripPrefix=1
+            - id: docs-auth
+              uri: lb://auth-service
+              predicates:
+                - Path=/api-docs/auth
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-hotel
+              uri: lb://hotel-service
+              predicates:
+                - Path=/api-docs/hotel
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-booking
+              uri: lb://booking-service
+              predicates:
+                - Path=/api-docs/booking
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-ai
+              uri: lb://ai-service
+              predicates:
+                - Path=/api-docs/ai
+              filters:
+                - SetPath=/v3/api-docs
             - id: room-types
               uri: lb://hotel-service
               predicates:
@@ -54,3 +78,14 @@ spring:
                 - Path=/api/amenities/**
               filters:
                 - StripPrefix=1
+springdoc:
+  swagger-ui:
+    urls:
+      - name: auth-service
+        url: /api-docs/auth
+      - name: hotel-service
+        url: /api-docs/hotel
+      - name: booking-service
+        url: /api-docs/booking
+      - name: ai-service
+        url: /api-docs/ai

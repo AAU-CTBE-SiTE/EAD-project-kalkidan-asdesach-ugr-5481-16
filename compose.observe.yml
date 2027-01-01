@@ -1,0 +1,4 @@
+# Only for the demo: opens the Jaeger screen on your own computer
+services:
+  jaeger:
+    ports: [ "127.0.0.1:16686:16686" ]
